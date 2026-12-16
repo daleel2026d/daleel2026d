@@ -2,7 +2,7 @@ name: daleel_mustaqbali_app
 description: "دليل مستقبلي - التطبيق الأكاديمي الشامل للجامعات والكليات والمنح والفرص التدريبية."
 publish_to: 'none'
 
-version: 3.0.1+41
+version: 4.0+41
 
 environment:
   sdk: '>=3.5.0 <4.0.0'
