@@ -15,7 +15,6 @@ import '../services/supabase_service.dart';
 import '../widgets/custom_cached_image.dart';
 import 'universities_screen.dart';
 import 'scholarships_opportunities_screen.dart';
-import 'immigration_screen.dart';
 import 'profile_screen.dart';
 import 'university_details_screen.dart';
 import 'scholarship_details_screen.dart';
@@ -99,12 +98,7 @@ class _HomeScreenState extends State<HomeScreen> {
           body: IndexedStack(
             index: _currentIndex,
             children: [
-              _HomeContent(
-                onSelectTab: (index) => setState(() {
-                  _loadedTabs.add(index);
-                  _currentIndex = index;
-                }),
-              ),
+              const _HomeContent(),
               _loadedTabs.contains(1)
                   ? const UniversitiesScreen()
                   : const SizedBox.shrink(),
@@ -112,9 +106,6 @@ class _HomeScreenState extends State<HomeScreen> {
                   ? const ScholarshipsOpportunitiesScreen()
                   : const SizedBox.shrink(),
               _loadedTabs.contains(3)
-                  ? const ImmigrationScreen()
-                  : const SizedBox.shrink(),
-              _loadedTabs.contains(4)
                   ? const ProfileScreen()
                   : const SizedBox.shrink(),
             ],
@@ -143,11 +134,6 @@ class _HomeScreenState extends State<HomeScreen> {
                 label: AppStrings.navScholarships(context),
               ),
               NavigationDestination(
-                icon: const Icon(Icons.flight_takeoff_outlined),
-                selectedIcon: const Icon(Icons.flight_takeoff_rounded),
-                label: AppStrings.navImmigration(context),
-              ),
-              NavigationDestination(
                 icon: const Icon(Icons.person_outline),
                 selectedIcon: const Icon(Icons.person),
                 label: AppStrings.navProfile(context),
@@ -161,9 +147,7 @@ class _HomeScreenState extends State<HomeScreen> {
 }
 
 class _HomeContent extends StatefulWidget {
-  final ValueChanged<int>? onSelectTab;
-
-  const _HomeContent({this.onSelectTab});
+  const _HomeContent();
 
   @override
   State<_HomeContent> createState() => _HomeContentState();
@@ -177,7 +161,6 @@ class _HomeContentState extends State<_HomeContent> {
   String _selectedType = 'all';
   String _selectedCity = 'كافة المحافظات';
   bool _isLoading = false;
-  final Set<String> _hiddenPostKeys = <String>{};
 
   static const List<String> _iraqGovernorates = [
     'كافة المحافظات',
@@ -1038,9 +1021,6 @@ class _HomeContentState extends State<_HomeContent> {
     final dynamic entity = item['entity'];
 
     final postKey = '${name}_${post.title}_${post.date}';
-    if (_hiddenPostKeys.contains(postKey)) {
-      return const SizedBox.shrink();
-    }
     final isLiked = _likedPostKeys.contains(postKey);
 
     return Container(
@@ -1152,79 +1132,6 @@ class _HomeContentState extends State<_HomeContent> {
                           color: badgeColor,
                         ),
                       ),
-                    ),
-                    const SizedBox(width: 4),
-                    PopupMenuButton<String>(
-                      icon: Icon(
-                        Icons.more_horiz_rounded,
-                        size: 20,
-                        color: AppColors.textMuted(context),
-                      ),
-                      padding: EdgeInsets.zero,
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(12),
-                      ),
-                      color: AppColors.surfaceCard(context),
-                      onSelected: (action) {
-                        setState(() {
-                          _hiddenPostKeys.add(postKey);
-                        });
-                        _showSnackBar(
-                          action == 'report'
-                              ? (AppStrings.isAr(context)
-                                  ? 'تم إرسال البلاغ للمراجعة وإخفاء المنشور'
-                                  : 'Post reported for review and hidden')
-                              : (AppStrings.isAr(context)
-                                  ? 'تم إخفاء المنشور من موجزك'
-                                  : 'Post hidden from your feed'),
-                        );
-                      },
-                      itemBuilder: (context) => [
-                        PopupMenuItem(
-                          value: 'hide',
-                          child: Row(
-                            children: [
-                              Icon(
-                                Icons.visibility_off_outlined,
-                                size: 18,
-                                color: AppColors.textMuted(context),
-                              ),
-                              const SizedBox(width: 8),
-                              Text(
-                                AppStrings.isAr(context)
-                                    ? 'إخفاء هذا المنشور'
-                                    : 'Hide Post',
-                                style: TextStyle(
-                                  fontSize: 13,
-                                  color: AppColors.textMain(context),
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                        PopupMenuItem(
-                          value: 'report',
-                          child: Row(
-                            children: [
-                              const Icon(
-                                Icons.flag_outlined,
-                                size: 18,
-                                color: Colors.redAccent,
-                              ),
-                              const SizedBox(width: 8),
-                              Text(
-                                AppStrings.isAr(context)
-                                    ? 'الإبلاغ عن محتوى غير ملائم'
-                                    : 'Report Content',
-                                style: const TextStyle(
-                                  fontSize: 13,
-                                  color: Colors.redAccent,
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                      ],
                     ),
                   ],
                 ),
@@ -1365,7 +1272,7 @@ class _HomeContentState extends State<_HomeContent> {
                     children: [
                       Container(
                         width: double.infinity,
-                        height: 108,
+                        height: 100,
                         decoration: const BoxDecoration(
                           image: DecorationImage(
                             image: AssetImage(
@@ -1377,7 +1284,7 @@ class _HomeContentState extends State<_HomeContent> {
                       ),
                       Container(
                         width: double.infinity,
-                        height: 108,
+                        height: 100,
                         decoration: BoxDecoration(
                           gradient: LinearGradient(
                             begin: Alignment.topCenter,
@@ -1385,7 +1292,7 @@ class _HomeContentState extends State<_HomeContent> {
                             colors: [
                               Colors.black.withValues(alpha: 0.5),
                               Colors.transparent,
-                              Colors.black.withValues(alpha: 0.35),
+                              Colors.black.withValues(alpha: 0.3),
                             ],
                           ),
                         ),
@@ -1523,7 +1430,12 @@ class _HomeContentState extends State<_HomeContent> {
             ),
 
           Padding(
-            padding: const EdgeInsets.all(20.0),
+            padding: EdgeInsets.fromLTRB(
+              20,
+              20,
+              20,
+              (!_isPostsLoading && _recentPosts.isNotEmpty) ? 12 : 20,
+            ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -1545,10 +1457,6 @@ class _HomeContentState extends State<_HomeContent> {
                   decoration: InputDecoration(
                     hintText: '85.6',
                     hintStyle: TextStyle(color: AppColors.textMuted(context)),
-                    prefixIcon: const Icon(
-                      Icons.percent_rounded,
-                      size: 18,
-                    ),
                     filled: true,
                     fillColor: AppColors.inputFill(context),
                     contentPadding: const EdgeInsets.symmetric(
@@ -1565,57 +1473,7 @@ class _HomeContentState extends State<_HomeContent> {
                     ),
                   ),
                 ),
-                const SizedBox(height: 10),
-                SingleChildScrollView(
-                  scrollDirection: Axis.horizontal,
-                  child: Row(
-                    children: [
-                      Text(
-                        AppStrings.isAr(context)
-                            ? 'اختيار سريع للمعدل:'
-                            : 'Quick GPA:',
-                        style: TextStyle(
-                          fontSize: 11.5,
-                          fontWeight: FontWeight.w600,
-                          color: AppColors.textMuted(context),
-                        ),
-                      ),
-                      const SizedBox(width: 8),
-                      for (final preset in const ['65.0', '75.0', '85.0', '95.0'])
-                        Padding(
-                          padding: const EdgeInsets.only(left: 6, right: 2),
-                          child: ActionChip(
-                            label: Text(
-                              '$preset%',
-                              style: TextStyle(
-                                fontSize: 11.5,
-                                fontWeight: FontWeight.bold,
-                                color: _averageController.text.trim() == preset
-                                    ? Colors.white
-                                    : AppColors.textMain(context),
-                              ),
-                            ),
-                            backgroundColor:
-                                _averageController.text.trim() == preset
-                                    ? AppColors.primaryDark
-                                    : AppColors.surfaceCard(context),
-                            side: BorderSide(
-                              color: _averageController.text.trim() == preset
-                                  ? AppColors.primaryDark
-                                  : AppColors.border(context),
-                            ),
-                            visualDensity: VisualDensity.compact,
-                            onPressed: () {
-                              setState(() {
-                                _averageController.text = preset;
-                              });
-                            },
-                          ),
-                        ),
-                    ],
-                  ),
-                ),
-                const SizedBox(height: 16),
+                const SizedBox(height: 20),
 
                 // عنوان اختر فرع الدراسة ومقابله زر المحافظة
                 Row(
@@ -1735,133 +1593,6 @@ class _HomeContentState extends State<_HomeContent> {
                 StudentToolsSection(
                   currentAverage: double.tryParse(_averageController.text.trim()),
                   currentTrack: _selectedTrack,
-                ),
-
-                const SizedBox(height: 20),
-
-                // بطاقة بوابة الهجرة العالمية ومطابقة المعدل للدول
-                Material(
-                  color: Colors.transparent,
-                  child: InkWell(
-                    onTap: () {
-                      if (widget.onSelectTab != null) {
-                        widget.onSelectTab!(3);
-                      } else {
-                        Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                            builder: (_) => const ImmigrationScreen(),
-                          ),
-                        );
-                      }
-                    },
-                    borderRadius: BorderRadius.circular(18),
-                    child: Container(
-                      width: double.infinity,
-                      padding: const EdgeInsets.all(16),
-                      decoration: BoxDecoration(
-                        gradient: const LinearGradient(
-                          begin: Alignment.topRight,
-                          end: Alignment.bottomLeft,
-                          colors: [
-                            Color(0xFF0F2942),
-                            Color(0xFF1E3A8A),
-                            Color(0xFF0284C7),
-                          ],
-                        ),
-                        borderRadius: BorderRadius.circular(18),
-                        boxShadow: [
-                          BoxShadow(
-                            color: const Color(0xFF0284C7).withValues(alpha: 0.22),
-                            blurRadius: 14,
-                            offset: const Offset(0, 5),
-                          ),
-                        ],
-                      ),
-                      child: Row(
-                        children: [
-                          Container(
-                            width: 48,
-                            height: 48,
-                            decoration: BoxDecoration(
-                              color: Colors.white.withValues(alpha: 0.14),
-                              borderRadius: BorderRadius.circular(14),
-                              border: Border.all(
-                                color: Colors.white.withValues(alpha: 0.25),
-                              ),
-                            ),
-                            child: const Icon(
-                              Icons.flight_takeoff_rounded,
-                              color: Colors.amberAccent,
-                              size: 26,
-                            ),
-                          ),
-                          const SizedBox(width: 14),
-                          Expanded(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Row(
-                                  children: [
-                                    Container(
-                                      padding: const EdgeInsets.symmetric(
-                                        horizontal: 8,
-                                        vertical: 2,
-                                      ),
-                                      decoration: BoxDecoration(
-                                        color: Colors.amber.withValues(alpha: 0.2),
-                                        borderRadius: BorderRadius.circular(8),
-                                      ),
-                                      child: Text(
-                                        AppStrings.isAr(context)
-                                            ? 'ميزة تفاعلية حصرية'
-                                            : 'Interactive Guide',
-                                        style: const TextStyle(
-                                          color: Colors.amberAccent,
-                                          fontSize: 10,
-                                          fontWeight: FontWeight.bold,
-                                        ),
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                                const SizedBox(height: 5),
-                                Text(
-                                  AppStrings.isAr(context)
-                                      ? 'بوابة الهجرة العالمية والمعدل المطلوب للدول'
-                                      : 'Global Immigration & GPA Matcher',
-                                  style: const TextStyle(
-                                    color: Colors.white,
-                                    fontSize: 14.5,
-                                    fontWeight: FontWeight.bold,
-                                  ),
-                                ),
-                                const SizedBox(height: 3),
-                                Text(
-                                  AppStrings.isAr(context)
-                                      ? 'قارن معدلك مع متطلبات الهجرة والدراسة في 14 دولة عالمية مع خطوات التقديم الرسمية'
-                                      : 'Match your GPA with study & skilled migration pathways across 14 countries',
-                                  style: TextStyle(
-                                    color: Colors.white.withValues(alpha: 0.85),
-                                    fontSize: 11.5,
-                                    height: 1.35,
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                          const SizedBox(width: 8),
-                          Icon(
-                            AppStrings.isAr(context)
-                                ? Icons.arrow_back_ios_new_rounded
-                                : Icons.arrow_forward_ios_rounded,
-                            color: Colors.white,
-                            size: 16,
-                          ),
-                        ],
-                      ),
-                    ),
-                  ),
                 ),
 
                 const SizedBox(height: 24),

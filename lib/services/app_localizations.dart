@@ -17,8 +17,6 @@ class AppStrings {
       isAr(context) ? 'الجامعات' : 'Universities';
   static String navScholarships(BuildContext context) =>
       isAr(context) ? 'المنح والفرص' : 'Scholarships & Ops';
-  static String navImmigration(BuildContext context) =>
-      isAr(context) ? 'الهجرة' : 'Immigration';
   static String navProfile(BuildContext context) =>
       isAr(context) ? 'الحساب' : 'Account';
   static String pressAgainToExit(BuildContext context) =>
@@ -281,7 +279,7 @@ class AppStrings {
   static String openPrivacyPolicyLink(BuildContext context) =>
       isAr(context) ? 'فتح سياسة الخصوصية الرسمية' : 'Open Official Privacy Policy';
   static String version(BuildContext context) =>
-      isAr(context) ? 'الإصدار 3.0.0' : 'Version 3.0.0';
+      isAr(context) ? 'الإصدار 3.0.1' : 'Version 3.0.1';
 
   // Student Smart Toolkit
   static String studentToolsTitle(BuildContext context) =>
